@@ -32,7 +32,10 @@ h1 { margin: 0 0 4px; font-size: 1.8rem; }
   font-size: 0.9rem;
 }
 
-form, #result {
+.card { margin-bottom: 24px; }
+.student-card .student { margin-bottom: 0; }
+
+.card, form, #result {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;

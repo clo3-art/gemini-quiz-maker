@@ -78,7 +78,7 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-function renderQuiz({ title, summary = [], questions = [] }) {
+function renderQuiz({ title, summary = [], questions = [] }, { scroll = true } = {}) {
   document.getElementById('title').textContent = title || '퀴즈';
 
   const summaryEl = document.getElementById('summary');
@@ -148,7 +148,7 @@ function renderQuiz({ title, summary = [], questions = [] }) {
   }
 
   resultEl.hidden = false;
-  resultEl.scrollIntoView({ behavior: 'smooth' });
+  if (scroll) resultEl.scrollIntoView({ behavior: "smooth" });
 }
 
 function renderChoices(q, finish) {
@@ -480,3 +480,26 @@ function renderListen(q) {
 
 // 일부 브라우저는 음성 목록을 늦게 불러오므로 미리 요청해 둔다.
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+// ---- 화면 모드: 서버 설정에 따라 퀴즈 만들기 화면 또는 학생용 일본어 문제 화면 ----
+async function setupMode() {
+  let aiEnabled = false;
+  try {
+    const res = await fetch('/api/config');
+    if (res.ok) aiEnabled = (await res.json()).aiEnabled === true;
+  } catch { /* 설정을 못 불러오면 학생용 화면으로 연다 */ }
+
+  if (aiEnabled) {
+    document.querySelectorAll('.ai-only').forEach((el) => { el.hidden = false; });
+    document.getElementById('notice').textContent =
+      '무료 API에서는 사진과 학습 자료가 Google의 서비스 개선에 쓰일 수 있습니다. 자료에 개인정보가 들어가지 않게 해 주세요. 학번과 이름은 이 화면에만 표시되고 Gemini로 보내지 않습니다.';
+    return;
+  }
+
+  // 학생용: 일본어 문제만 바로 보여준다.
+  document.getElementById('page-title').textContent = '일본어 문제 풀기';
+  document.title = '일본어 문제';
+  renderQuiz(TEACHER_QUIZ, { scroll: false });
+}
+
+setupMode();

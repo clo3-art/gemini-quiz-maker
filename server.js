@@ -6,6 +6,11 @@ import { GoogleGenAI, Type } from '@google/genai';
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const API_KEY = process.env.GEMINI_API_KEY;
+// Gemini 퀴즈 만들기 기능: 내 컴퓨터에서는 켜고, Vercel 배포에서는 끈다.
+// ENABLE_AI_QUIZ=1 또는 0 으로 직접 정할 수도 있다.
+const AI_ENABLED = process.env.ENABLE_AI_QUIZ
+  ? process.env.ENABLE_AI_QUIZ === '1'
+  : !process.env.VERCEL;
 
 const ai = API_KEY ? new GoogleGenAI({ apiKey: API_KEY }) : null;
 
@@ -57,7 +62,12 @@ app.use(express.static('public'));
 // Vercel에서는 정적 파일을 따로 서비스하므로 첫 화면 주소만 index.html로 보낸다.
 app.get('/', (req, res) => res.redirect('/index.html'));
 
+app.get('/api/config', (req, res) => res.json({ aiEnabled: AI_ENABLED }));
+
 app.post('/api/quiz', (req, res) => {
+  if (!AI_ENABLED) {
+    return res.status(403).json({ error: '이 사이트에서는 퀴즈 만들기 기능을 쓸 수 없습니다.' });
+  }
   upload.single('image')(req, res, async (uploadErr) => {
     if (uploadErr) {
       const msg = uploadErr.code === 'LIMIT_FILE_SIZE'
