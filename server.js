@@ -54,6 +54,8 @@ const LEVELS = { easy: '쉬움', normal: '보통', hard: '어려움' };
 
 const app = express();
 app.use(express.static('public'));
+// Vercel에서는 정적 파일을 따로 서비스하므로 첫 화면 주소만 index.html로 보낸다.
+app.get('/', (req, res) => res.redirect('/index.html'));
 
 app.post('/api/quiz', (req, res) => {
   upload.single('image')(req, res, async (uploadErr) => {
