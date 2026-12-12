@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="4시를 가리키는 아날로그 시계">
+  <circle cx="100" cy="100" r="92" fill="#fff" stroke="#1f2328" stroke-width="5"/>
+  <g stroke="#1f2328" stroke-width="3" stroke-linecap="round">
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(0 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(30 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(60 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(90 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(120 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(150 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(180 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(210 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(240 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(270 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(300 100 100)"/>
+    <line x1="100" y1="12" x2="100" y2="21" transform="rotate(330 100 100)"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">
+    <text x="100" y="40">12</text>
+    <text x="133" y="48">1</text>
+    <text x="157" y="72">2</text>
+    <text x="166" y="105">3</text>
+    <text x="157" y="138">4</text>
+    <text x="133" y="162">5</text>
+    <text x="100" y="171">6</text>
+    <text x="67" y="162">7</text>
+    <text x="43" y="138">8</text>
+    <text x="34" y="105">9</text>
+    <text x="43" y="72">10</text>
+    <text x="67" y="48">11</text>
+  </g>
+  <!-- 시침: 4시 방향 (120도) -->
+  <line x1="100" y1="100" x2="141.6" y2="124" stroke="#1f2328" stroke-width="7" stroke-linecap="round"/>
+  <!-- 분침: 12 방향 -->
+  <line x1="100" y1="100" x2="100" y2="46" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="6" fill="#b3261e"/>
+</svg>

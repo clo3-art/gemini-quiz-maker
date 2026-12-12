@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="산 그림">
+  <rect width="240" height="160" fill="#dff0fb"/>
+  <circle cx="198" cy="34" r="16" fill="#f6c343"/>
+  <!-- 뒤쪽 산 -->
+  <polygon points="120,150 175,62 240,150" fill="#7fa98a"/>
+  <!-- 큰 산 -->
+  <polygon points="10,150 95,28 185,150" fill="#4f7d5c"/>
+  <!-- 눈 덮인 봉우리 -->
+  <polygon points="95,28 76,55 86,51 95,58 104,51 113,55" fill="#ffffff"/>
+  <rect y="146" width="240" height="14" fill="#8bbf6a"/>
+</svg>

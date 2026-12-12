@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사진으로 퀴즈 만들기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>사진으로 퀴즈 만들기</h1>
+      <p class="sub">교과서, 판서, 학습지 사진을 올리거나 내용을 붙여넣으면 요약과 퀴즈를 만들어 줍니다.</p>
+    </header>
+
+    <p class="notice">무료 API에서는 사진과 학습 자료가 Google의 서비스 개선에 쓰일 수 있습니다. 자료에 개인정보가 들어가지 않게 해 주세요. 학번과 이름은 이 화면에만 표시되고 Gemini로 보내지 않습니다.</p>
+
+    <form id="quiz-form">
+      <div class="student">
+        <label>학번
+          <input type="text" id="student-id" inputmode="numeric" autocomplete="off" placeholder="예: 10101">
+        </label>
+        <label>이름
+          <input type="text" id="student-name" autocomplete="off" placeholder="예: 김민지">
+        </label>
+      </div>
+
+      <label class="drop" id="drop">
+        <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" hidden>
+        <span id="drop-text">사진을 끌어 놓거나 눌러서 선택 (jpg·png·webp, 4MB 이하)</span>
+        <img id="preview" alt="" hidden>
+      </label>
+      <button type="button" id="clear-image" class="link" hidden>사진 지우기</button>
+
+      <label for="text" class="field-label">또는 텍스트 붙여넣기</label>
+      <textarea id="text" name="text" rows="5" placeholder="학습 내용을 여기에 붙여넣으세요"></textarea>
+
+      <div class="options">
+        <label>문항 수
+          <select name="count">
+            <option>3</option><option selected>5</option><option>10</option>
+          </select>
+        </label>
+        <label>문제 유형
+          <select name="type">
+            <option value="mc" selected>객관식 (5지선다)</option>
+            <option value="short">주관식 (단답형)</option>
+            <option value="mix">섞어서</option>
+          </select>
+        </label>
+        <label>난이도
+          <select name="level">
+            <option value="easy">쉬움</option>
+            <option value="normal" selected>보통</option>
+            <option value="hard">어려움</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" id="submit">퀴즈 만들기</button>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section class="teacher">
+      <h2>선생님 문제</h2>
+      <p class="sub">미리 만들어 둔 문제입니다. Gemini를 쓰지 않아 무료 사용량이 들지 않습니다.</p>
+      <button type="button" id="teacher-quiz">일본어 문제 풀기</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2 id="title"></h2>
+      <ul id="summary"></ul>
+      <div id="questions"></div>
+      <p id="score" class="score" hidden></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
