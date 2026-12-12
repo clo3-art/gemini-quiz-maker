@@ -70,15 +70,16 @@ app.post('/api/quiz', (req, res) => {
       });
     }
 
-    const text = (req.body.text || '').trim();
-    const count = Math.min(Math.max(parseInt(req.body.count, 10) || 5, 1), 10);
-    const level = LEVELS[req.body.level] || LEVELS.normal;
+    const body = req.body || {};
+    const text = (body.text || '').trim();
+    const count = Math.min(Math.max(parseInt(body.count, 10) || 5, 1), 10);
+    const level = LEVELS[body.level] || LEVELS.normal;
     const TYPE_RULES = {
       mc: `모든 문제를 5지선다형 객관식(kind "mc")으로 만든다.`,
       short: `모든 문제를 단답형 주관식(kind "short")으로 만든다.`,
       mix: `객관식(kind "mc")과 단답형 주관식(kind "short")을 절반 정도씩 섞는다.`,
     };
-    const typeRule = TYPE_RULES[req.body.type] || TYPE_RULES.mc;
+    const typeRule = TYPE_RULES[body.type] || TYPE_RULES.mc;
 
     if (!text && !req.file) {
       return res.status(400).json({ error: '사진을 올리거나 텍스트를 입력하세요.' });
